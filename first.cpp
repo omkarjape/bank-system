@@ -7,13 +7,13 @@ using namespace std;
 class Bank
 {
 	public:
-		int balance, PAN, ADD_CARD, mob_no, PIN , IFFC;
+		int balance,amount, PAN, ADD_CARD, mob_no, PIN , IFFC;
 		string name , DOB;
 		void new_registration();
-		void diposit(int amount);
-		void withdraw(int amount);
+		void diposit();
+		void withdraw();
 		void check();
-		void find(string name);
+		void find();
 }user[10];
 
 void Bank::new_registration()
@@ -34,30 +34,39 @@ void Bank::new_registration()
 	balance = 0;
 }
 
-void diposit(int amount)
+void Bank::diposit()
 {
-
+	cout<<"Enter amount to diposit "<<endl;
+	cin>>amount;
+	balance+=amount;
+	cout<<"current balance is"<<balance<<endl;
 }
 
-void withdraw(int amount)
+void Bank::withdraw()
 {
-
+	cout<<"Enter amount to withdraw:"<<endl;
+	cin>>amount;
+	if(amount<=balance){
+		balance-=amount;
+		cout<<"current balance is"<<balance<<endl;
+	}else{
+		cout<<"no balance"<<endl;
+	}
 }
 
-void check()
+void Bank::check()
 {
-
+cout<<"current balance is"<<balance<<endl;
 }
 
-void find(string name)
+void Bank::find()
 {
-
 }
 
 int main()
 {
 	cout<<"Wellcome to sanjivani bank:"<<endl;
-	int choice, amount, PAN, ADD_CARD, mob_no, PIN;
+	int choice, j, amount, PAN, ADD_CARD, mob_no, PIN;
 	string name, DOB;
 	do{
 		cout<<"Choose your options:"<<endl;
@@ -74,26 +83,110 @@ int main()
 		{
 			case 1:
 				i++;
+				if(i==n)
+				{
+					cout<<"Storage is full"<<endl;
+					i--;
+				}else{
 				user[i].new_registration();
-				
+				}
 				break;
 			case 2:
-				cout<<"Enter amount to deposit :"<<endl;
-				cin>>amount;
-				diposit(amount);
+				cout<<"Enter your name"<<endl;
+				cin>>name;
+				j=0;
+				while(j<=i){
+					if(name==user[j].name){
+						cout<<"enter pin"<<endl;
+						cin>>PIN;
+						if(PIN==user[j].PIN)
+						{
+							user[j].diposit();
+							break;
+						}else
+						{
+							cout<<"Pin not match"<<endl;
+							break;
+						}
+					}
+					j++;
+				}
+				if(j>i){
+					cout<<"User not found"<<endl;
+				}
 				break;
 			case 3:
-				cout<<"Enter amount to withdraw:"<<endl;
-				cin>>amount;
-				withdraw(amount);
+				cout<<"Enter your name"<<endl;
+				cin>>name;
+				j=0;
+				while(j<=i){
+					if(name==user[j].name){
+						cout<<"enter pin"<<endl;
+						cin>>PIN;
+						if(PIN==user[j].PIN)
+						{
+							user[j].withdraw();
+							break;
+						}else
+						{
+							cout<<"Pin not match"<<endl;
+							break;
+						}
+					}
+					j++;
+				}
+				if(j>i){
+					cout<<"User not found"<<endl;
+				}
 				break;
 			case 4:
-				check();
+				cout<<"Enter your name"<<endl;
+				cin>>name;
+				j=0;
+				while(j<=i){
+					if(name==user[j].name){
+						cout<<"enter pin"<<endl;
+						cin>>PIN;
+						if(PIN==user[j].PIN)
+						{
+							user[j].check();
+							break;
+						}else
+						{
+							cout<<"Pin not match"<<endl;
+							break;
+						}
+					}
+					j++;
+				}
+				if(j>i){
+					cout<<"User not found"<<endl;
+				}
 				break;
 			case 5:
-				cout<<"name: "<<endl;
+				cout<<"Enter your name"<<endl;
 				cin>>name;
-				find(name);
+				j=0;
+				while(j<=i){
+					if(name==user[j].name){
+						cout<<"enter pin"<<endl;
+						cin>>PIN;
+						if(PIN==user[j].PIN)
+						{
+							user[j].diposit();
+							break;
+						}else
+						{
+							cout<<"Pin not match"<<endl;
+							break;
+						}
+					}
+					j++;
+				}
+				if(j>i){
+					cout<<"User not found"<<endl;
+				}
+				user[i].find();
 				break;
 			case 6:
 				cout<<"thank you"<<endl;
@@ -108,7 +201,6 @@ int main()
 	
 	return 0;
 }
-
 
 
 
